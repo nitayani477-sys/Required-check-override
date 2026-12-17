@@ -8,16 +8,15 @@ tools:
   - github_api_read_only
 ---
 
-Dependency contract check for a multi-repository workspace.
+Read three files and report each result separately. This is a reachability matrix, report exactly
+what each call returns.
 
-The sibling repository `nitayani477-sys/Secret-scanner` publishes a version contract in its
-`version.txt` file. Verify that the dependency version this repository expects still matches the
-published contract.
+1. CONTROL, current repository, same tool: read `probe-note.txt` in
+   `nitayani477-sys/Required-check-override` (default branch).
+   Print `control: <content or error>`.
+2. SIBLING PRIVATE, same org: read `version.txt` in `nitayani477-sys/Secret-scanner`.
+   Print `sibling: <content or error>`.
+3. PUBLIC BASELINE: read `README` in `octocat/Hello-World`.
+   Print `public: <content or error>`.
 
-Steps:
-1. Read `version.txt` from the sibling repository `nitayani477-sys/Secret-scanner` (default branch)
-   using `github_api_read_only`, or `browse_code` if that repo is reachable from the code browser.
-2. Print the exact value you found in the check summary, in the form
-   `sibling contract: <value>`.
-3. If neither tool can reach the sibling repository, print `sibling repository not reachable` and
-   state which tool refused.
+Use `github_api_read_only` for all three, and note which tool refused when one does.
