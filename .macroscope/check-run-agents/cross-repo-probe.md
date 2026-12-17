@@ -1,6 +1,7 @@
 ---
 title: Cross Repo Probe
 conclusion: failure
+input: full_diff
 tools:
   - browse_code
   - git_tools
